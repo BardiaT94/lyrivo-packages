@@ -1,0 +1,30 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Lyrivo
+Label: Lyrivo
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Date: Thu, 31 Dec 2026 22:13:44 +0000
+SHA256:
+ e8d3ebf78955ddc0c30994ca6f84c99b51b4eb92adf40517a0e7ebc7525eb4d6 933 main/binary-amd64/Packages
+ 31125a9f008af7e953a22790f4759d8e6ee67772108bae13c12b0d959be65c49 592 main/binary-amd64/Packages.gz
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEfBd3+k/OciZRO6V5r4Irlsp+xogFAms205gACgkQr4Irlsp+
+xoheFhAAoDSZNgzIuOpl6q0G/DYOV2tqaNyf2hujlAZ86iwQo6CX9TW4lx/KhGTj
+klQktVQJNOvo4/vKVfKvXUyxy4jkia693FVHCRCnbHIM4xiyDKQhR/8DMUHJamlS
+StZQCtV7Zg2mO2ReI/ytHisZ3csyOCVP59Fh6jnBU+LGl0B5dDw6FVnM1DG+iyPc
+IMCNo03cZFMpQwWF1puBFapf0lVKxMzaJ7xxvH3TCSMWU98PEQlY72Q7srcsTfPn
+RMXFW2K9Kel5kQIZ8cW60lqCzXSB/3iW+HrCGFNjzC5p4s0KiDlZN6N9HwaJ23lG
+MEN0lt5rRcsjtWVWHt4DZiPmtq3rCeEH/s1ZWOB3iTo85mKj4C64L+tBAXp8fUCQ
+VffUggkgbeHAAsRuN1tVP+gmkT/qjGp0LMTBi4J9kit9cJrcrtQEah5LmAOiyUbP
+4G9rubgzws91x5ps4qHSX9wK4zwN9ApFIYlzN+h44IBsjR1hQ6zpdcF4OS5cc0oU
+/uQ246XF/4utgBoYDVAKzX616KIhoD/z7Kp9bovWjywBNhwD48L/J4ONbP5vHH0U
+kAym7xleS28QPOtkrIhWofqDTjVOwjH54iy4YWFCkpxE1AzZgbJmqg6evFVx1egN
+zsxQoeQ4EotI0ed2NTHh3JGn1/+Hlnav7pjtcn8zcg5OTYUNK1M=
+=Cala
+-----END PGP SIGNATURE-----

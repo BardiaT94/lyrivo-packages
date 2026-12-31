@@ -1,0 +1,57 @@
+# Publishes the repositories: the signed lists kept here, and the packages from Lyrivo's release,
+# each checked against files.txt. Then the line from the README is tried on a clean copy of each system.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          mkdir site && cp -r apt rpm arch index.html install.sh lyrivo.asc lyrivo.gpg site/
+          while read -r sum path tag; do
+            mkdir -p "site/$(dirname "$path")"
+            curl -sfL --retry 3 -o "site/$path" "https://github.com/BardiaT94/Lyrivo/releases/download/$tag/$(basename "$path")"
+            echo "$sum  site/$path" | sha256sum -c
+          done < files.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: d
+        uses: actions/deploy-pages@v4
+
+  try:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "debian:13", "fedora:latest", "archlinux:latest", "opensuse/tumbleweed:latest"]
+    steps:
+      - name: Install on ${{ matrix.image }}
+        run: |
+          docker run --rm ${{ matrix.image }} sh -ec '
+            if command -v apt-get >/dev/null; then export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq curl ca-certificates >/dev/null; fi
+            if command -v pacman >/dev/null; then pacman-key --init; pacman-key --populate; fi
+            if command -v zypper >/dev/null; then zypper --non-interactive install -y curl tar gzip gawk >/dev/null; fi
+            curl -fsSL https://bardiat94.github.io/lyrivo-packages/install.sh | sh
+            PATH=$PATH:$HOME/.local/bin
+            lyrivo --version
+            if ldd $(command -v lyrivo) $(command -v lyrivo-sign-in) | grep "not found"; then exit 1; fi'

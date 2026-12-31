@@ -1,0 +1,10 @@
+Origin: Lyrivo
+Label: Lyrivo
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Date: Thu, 31 Dec 2026 22:13:44 +0000
+SHA256:
+ e8d3ebf78955ddc0c30994ca6f84c99b51b4eb92adf40517a0e7ebc7525eb4d6 933 main/binary-amd64/Packages
+ 31125a9f008af7e953a22790f4759d8e6ee67772108bae13c12b0d959be65c49 592 main/binary-amd64/Packages.gz

@@ -1,0 +1,3 @@
+9b4cb01f6bfec5f6fff3eae4c61b6b727a05e4142794c0825bf44c179461de46 apt/pool/main/lyrivo_0.5.0_amd64.deb v0.5.0
+0ebf543d22d5e65ed67970f2299026db53bb4ded7fcd8485a0d95c4721e2c1fa rpm/lyrivo-0.5.0-1.x86_64.rpm v0.5.0
+72e960bb1f81b9fe627a7918b76e2cfb5367215dc103286d5b1ce24062e5a8ab arch/x86_64/lyrivo-0.5.0-1-x86_64.pkg.tar.zst v0.5.0
